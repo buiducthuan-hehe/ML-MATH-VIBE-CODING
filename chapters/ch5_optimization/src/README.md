@@ -1,0 +1,1 @@
+Mã chung ở mlmath/ch5.py; demo web.app.run("5", inputs).

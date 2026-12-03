@@ -1,0 +1,23 @@
+# ML Math Vibe Coding
+Project Python cho 6 chương Phương pháp toán cho Máy học, kèm HTML tương tác qua HTTP API nội bộ. Dữ liệu mẫu tổng hợp, không phải dữ liệu thực tế thu thập.
+## Chạy trên Windows PowerShell (ở thư mục project)
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pytest -v
+python -m web.app
+```
+Mở http://127.0.0.1:8765/. Chọn chương, sửa số rồi bấm Tính toán. Ctrl+C để dừng server. Không cần Flask, internet hoặc CDN khi demo.
+## Cấu trúc
+`mlmath/`: thuật toán chung; `web/`: HTML và API; `tests/`: kiểm thử; `outputs/`: kết quả chạy thực tế; `flow/`: tài liệu A; `chapters/`: đặc tả và bài tập; `PROMPT_LOG.md`: nhật ký ban đầu.
+## Trạng thái
+Bản khởi đầu có chức năng thực thi, chưa đáp ứng toàn bộ đề. Xem docs/GAPS.md. Không báo cáo đã hoàn tất các mục chưa được kiểm chứng. QP cần cvxopt. Demo pipeline chỉ dùng dữ liệu nhỏ tổng hợp; accuracy không đại diện thực tế. Các phép kiểm tra tính lồi lấy mẫu không phải chứng minh toàn cục.
+
+## Minh chứng V3
+```powershell
+python -m flow.pilot.pilot
+python -m experiments.evidence
+python -m pytest -v
+```
+Mỗi chương có `exercises.md` và phân tích kết quả; biểu đồ PNG ở `outputs/evidence/`. Kết quả là dữ liệu tổng hợp tái lập với seed 42. Xem `docs/GAPS.md` trước khi nộp.

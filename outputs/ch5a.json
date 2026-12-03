@@ -1,0 +1,71 @@
+{
+  "results": {
+    "Vận tải": {
+      "kind": "Mở – dư hàng",
+      "dummy": "Điểm thu giả",
+      "balanced_cost": [
+        [
+          50.0,
+          80.0,
+          0.0
+        ],
+        [
+          100.0,
+          40.0,
+          0.0
+        ]
+      ],
+      "supply": [
+        1000.0,
+        800.0
+      ],
+      "demand": [
+        800.0,
+        600.0,
+        400.0
+      ],
+      "plan": [
+        [
+          800.0,
+          0.0,
+          200.0
+        ],
+        [
+          0.0,
+          600.0,
+          200.0
+        ]
+      ],
+      "route_cost": [
+        [
+          40000.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          24000.0,
+          0.0
+        ]
+      ],
+      "total_cost": 64000.0,
+      "row_totals": [
+        1000.0,
+        800.0
+      ],
+      "column_totals": [
+        800.0,
+        600.0,
+        400.0
+      ],
+      "verification": {
+        "pass_": true,
+        "constraint_error": 0.0,
+        "dual_gap": 0.0,
+        "dual_objective": 64000.0,
+        "min_reduced_cost": 0.0
+      }
+    }
+  },
+  "series": {}
+}

@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Local environment and temporary files
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+PROJECT_REVIEW.txt
+ML_MATH_REVIEW_*.txt
+.env

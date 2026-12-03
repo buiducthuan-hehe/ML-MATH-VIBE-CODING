@@ -1,0 +1,24 @@
+# Phân tích – Không gian vector
+
+## Mục tiêu và phương pháp
+Gram–Schmidt loại hình chiếu lên các vector đã chuẩn hóa. PCA tâm hóa dữ liệu, tính hiệp phương sai, dùng Jacobi tìm trị riêng rồi chiếu lên thành phần có phương sai lớn. Không gian nhân kiểm tra bằng A K=0.
+
+## Dữ liệu và kết quả
+B=[[1,1,0],[1,0,1],[0,1,1],[1,0,0]]. Trực chuẩn hóa các cột; QᵀQ=I3 và QQᵀB=B.
+D=[[1,2],[2,4],[3,6],[4,8]]. PCA 1 chiều; phương sai riêng 25/3 và 0.
+
+| Phép kiểm chứng | Sai số tuyệt đối lớn nhất | Trạng thái |
+|---|---:|---|
+| basic | 2.22e-16 | PASS |
+| span | 4.44e-16 | PASS |
+| ml | 1.78e-15 | PASS |
+| kernel | 0 | PASS |
+| diagonal_power | 2.13e-14 | PASS |
+
+![Biểu đồ thực nghiệm](../../outputs/evidence/ch2_unit_balls.png)
+
+## Phản biện
+Vì sao ma trận đối xứng có cơ sở riêng trực chuẩn? Theo định lý phổ. Gram–Schmidt có thể mất trực giao do sai số làm tròn.
+
+## Giới hạn
+Kết quả trên dữ liệu nhỏ tổng hợp, không chứng minh mọi đầu vào đều đúng. Xem JSON đầy đủ, kiểm thử biên và ghi nhận các lỗi thật trong PROMPT_LOG.md. Sinh viên cần tự đọc và diễn giải lại khi vấn đáp.

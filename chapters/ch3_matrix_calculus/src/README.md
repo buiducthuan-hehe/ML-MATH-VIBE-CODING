@@ -1,0 +1,1 @@
+Mã chung ở mlmath/ch3.py; demo web.app.run("3", inputs).

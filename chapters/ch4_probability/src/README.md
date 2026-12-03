@@ -1,0 +1,1 @@
+Mã chung ở mlmath/ch4.py; demo web.app.run("4", inputs).

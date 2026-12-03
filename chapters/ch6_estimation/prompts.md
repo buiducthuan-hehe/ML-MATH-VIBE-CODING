@@ -1,0 +1,1 @@
+Xem PROMPT_LOG.md. Ghi prompt thật của chương tại đây; hiện chưa đủ yêu cầu 2 prompt.
