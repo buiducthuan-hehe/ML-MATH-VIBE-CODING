@@ -21,3 +21,21 @@ python -m experiments.evidence
 python -m pytest -v
 ```
 Mỗi chương có `exercises.md` và phân tích kết quả; biểu đồ PNG ở `outputs/evidence/`. Kết quả là dữ liệu tổng hợp tái lập với seed 42. Xem `docs/GAPS.md` trước khi nộp.
+
+
+## V4–V5: Hồ sơ báo cáo
+- [Trạng thái và giới hạn V5](docs/V5_STATUS.md).
+- [Chương 1](chapters/ch1_linear_algebra/README.md)
+- [Chương 2](chapters/ch2_vector_spaces/README.md)
+- [Chương 3](chapters/ch3_matrix_calculus/README.md)
+- [Chương 4](chapters/ch4_probability/README.md)
+- [Chương 5](chapters/ch5_optimization/README.md)
+- [Chương 6](chapters/ch6_estimation/README.md)
+
+```powershell
+python -m experiments.report
+python -m experiments.advanced_report
+Start-Process .\outputs\evidence_report.html
+Start-Process .\outputs\advanced_evidence.html
+```
+Windows V4 đã đạt 69 passed theo log người dùng; tài liệu V5 không thay mã. Chưa phải bản nộp hoàn chỉnh.

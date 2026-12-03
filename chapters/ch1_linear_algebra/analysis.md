@@ -20,3 +20,9 @@ Vì sao đổi hàng đổi dấu định thức? Vì tính phản đối xứng
 
 ## Giới hạn
 Kết quả trên dữ liệu nhỏ tổng hợp, không chứng minh mọi đầu vào đều đúng. Xem JSON đầy đủ, kiểm thử biên và ghi nhận các lỗi thật trong PROMPT_LOG.md. Sinh viên cần tự đọc và diễn giải lại khi vấn đáp.
+
+
+## Diễn giải khi báo cáo
+Ma trận tam giác trên nên det=2·3·4·5=120, bốn pivot khác 0 nên rank=4. XᵀX=[[4,10],[10,30]], Xᵀy=[24,70]. Giải hệ cho w=[1,2], dự đoán khớp y, SSE=0.
+
+Báo cáo HTML: [minh chứng](../../outputs/evidence_report.html), [bổ sung V4](../../outputs/advanced_evidence.html). Kết quả Windows V4: 69 test PASS (log `outputs/pytest_v4.txt`, 2.25 giây); đây là kết quả toàn project, không phải 69 test riêng chương này. Các số đo thời gian có thể thay đổi khi chạy lại.

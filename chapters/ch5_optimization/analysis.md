@@ -21,3 +21,9 @@ Hàm lồi có mọi cực tiểu địa phương là toàn cục. Newton tốn 
 
 ## Giới hạn
 Kết quả trên dữ liệu nhỏ tổng hợp, không chứng minh mọi đầu vào đều đúng. Xem JSON đầy đủ, kiểm thử biên và ghi nhận các lỗi thật trong PROMPT_LOG.md. Sinh viên cần tự đọc và diễn giải lại khi vấn đáp.
+
+
+## Diễn giải khi báo cáo
+Các đỉnh khả thi (0,0),(2.5,0),(1,3),(0,4); mục tiêu lần lượt 0,7.5,9,8. Nghiệm (1,3), hai biến dư 0. Dùng sigmoid, loss L2, gradient và Hessian từ logistic; Newton từ w=0; oracle minimize với cùng mục tiêu, không dùng accuracy làm chứng minh tối ưu.
+
+Báo cáo HTML: [minh chứng](../../outputs/evidence_report.html), [bổ sung V4](../../outputs/advanced_evidence.html). Kết quả Windows V4: 69 test PASS (log `outputs/pytest_v4.txt`, 2.25 giây); đây là kết quả toàn project, không phải 69 test riêng chương này. Các số đo thời gian có thể thay đổi khi chạy lại.

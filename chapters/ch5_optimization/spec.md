@@ -17,3 +17,22 @@ Input a (2,), G (m,2), h (m,), đa giác bị chặn, diện tích dương. Min 
 Max 3x+2y với x+y≤4, 2x+y≤5, x,y≥0. Thêm hai biến dư; nghiệm [1,3,0,0], giá trị max=9.
 Logistic L2 trên X=[[1,1],[1,2],[1,3],[1,4]], y=[0,0,1,1], lambda=0.1; đối chiếu scipy.optimize.minimize.
 Đầu vào là dữ liệu số cụ thể ở trên; đầu ra là actual, oracle, max_error, passed. Oracle tính tay hoặc thư viện độc lập. So sánh np.allclose; dung sai mặc định 1e-6, mô phỏng Monte Carlo dùng dung sai riêng. Không sử dụng kết quả hàm đang kiểm tra để tạo đáp án.
+
+
+## Hợp đồng từng hàm (rà soát sau khi có mã)
+Không phải đặc tả được lập trước mã ban đầu. Dữ liệu phải hữu hạn, shape đúng; điều kiện nêu ở đây là hợp đồng sử dụng, không phải mọi điều kiện đã được kiểm tra trong code.
+
+| Hàm | Input → Output / thuật toán | Oracle / giới hạn |
+|---|---|---|
+| `convex(f, dim=2, seed=42)` | f,dim,seed → kết quả Jensen và Hessian tại 30 mẫu | phản ví dụ có thể bác bỏ; pass không chứng minh toàn cục |
+| `optimize(f, g, x, lr=0.1, steps=200, mode='fixed', momentum=0, H=None, tol=1e-07)` | f,g,x,lr,steps,mode,momentum,H,tol → nghiệm, path, loss | nghiệm đóng, scipy.optimize.minimize; H cung cấp thì dùng Newton; kiểm tra hội tụ không chỉ số vòng lặp |
+| `lp(c, A, b)` | c,A,b → nghiệm, mục tiêu, dư Ax−b; x≥0 | linprog được đề cho phép; nghiệm tính tay, ràng buộc |
+| `lagrange(Q, c, A, b)` | Q,c,A,b → x tối ưu KKT cho ½xᵀQx+cᵀx, Ax=b | nghiệm giải tích và minimize; KKT khả nghịch, Q lồi |
+| `qp(point, G, h)` | point,G,h → điểm tối ưu ½‖x−point‖², Gx≤h | CVXOPT; nghiệm hình học và vi phạm ràng buộc |
+| `logistic(X, y, l2=0.1)` | X,y∈{0,1},l2 → (f,g,H) của logistic L2 | gradient checking; scipy.optimize.minimize |
+| `transport(cost, supply, demand)` | C m×n,S m,R n không âm → kế hoạch cân bằng, chi phí, kiểm chứng | cung/cầu, khoảng cách đối ngẫu, nghiệm tính tay; dummy không là tuyến vận chuyển thật |
+| `nearest_polygon(point, G, h)` | a 2D,G m×2,h m → điểm gần nhất, khoảng cách, đỉnh, oracle, sai số | chiếu lên cạnh độc lập; cần đa giác lồi bị chặn, diện tích dương; CVXOPT, dự phòng SciPy nếu thiếu |
+| `ascent(f, g, x, lr=0.1, steps=1000, tol=1e-08)` | f,g,x,lr,steps,tol → nghiệm,path,giá trị f | tối ưu −f; kiểm tra mục tiêu không giảm và nghiệm đóng |
+| `convex_examples()` | không đối số → 6 hàm, nhãn lý thuyết, kiểm tra mẫu | Hessian giải tích của từng hàm |
+
+Definition of Done: kiểm chứng độc lập, test biên, ghi log thật; xem `../../flow/checklist.md`.

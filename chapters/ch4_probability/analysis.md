@@ -20,3 +20,9 @@ Hiệp phương sai 0 không bảo đảm độc lập: X đối xứng quanh 0 
 
 ## Giới hạn
 Kết quả trên dữ liệu nhỏ tổng hợp, không chứng minh mọi đầu vào đều đúng. Xem JSON đầy đủ, kiểm thử biên và ghi nhận các lỗi thật trong PROMPT_LOG.md. Sinh viên cần tự đọc và diễn giải lại khi vấn đáp.
+
+
+## Diễn giải khi báo cáo
+P(E)=0.4·0.1+0.6·0.2=0.16. Bayes cho 0.04/0.16=0.25 và 0.12/0.16=0.75. Hai lớp prior 0.5; likelihood z=1 sau smoothing là 1/4 và 3/4. Chuẩn hóa cho posterior (0.25,0.75), dự đoán lớp 1.
+
+Báo cáo HTML: [minh chứng](../../outputs/evidence_report.html), [bổ sung V4](../../outputs/advanced_evidence.html). Kết quả Windows V4: 69 test PASS (log `outputs/pytest_v4.txt`, 2.25 giây); đây là kết quả toàn project, không phải 69 test riêng chương này. Các số đo thời gian có thể thay đổi khi chạy lại.

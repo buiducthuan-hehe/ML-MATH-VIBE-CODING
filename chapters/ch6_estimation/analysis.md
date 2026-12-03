@@ -20,3 +20,9 @@ MLE tối đa hóa likelihood, MAP tối đa hóa posterior. Beta(1,1) đều n�
 
 ## Giới hạn
 Kết quả trên dữ liệu nhỏ tổng hợp, không chứng minh mọi đầu vào đều đúng. Xem JSON đầy đủ, kiểm thử biên và ghi nhận các lỗi thật trong PROMPT_LOG.md. Sinh viên cần tự đọc và diễn giải lại khi vấn đáp.
+
+
+## Diễn giải khi báo cáo
+Mean=35/7=5; tổng bình phương lệch=28, variance MLE=4, hiệu chỉnh=28/6. Mô phỏng 10000 mẫu n=30 để đánh giá độ phủ. Giải phương trình chuẩn cho w=[1,2], ŷ=1+2x; SSE=0. Đối chiếu lstsq và nghiệm tính tay.
+
+Báo cáo HTML: [minh chứng](../../outputs/evidence_report.html), [bổ sung V4](../../outputs/advanced_evidence.html). Kết quả Windows V4: 69 test PASS (log `outputs/pytest_v4.txt`, 2.25 giây); đây là kết quả toàn project, không phải 69 test riêng chương này. Các số đo thời gian có thể thay đổi khi chạy lại.
