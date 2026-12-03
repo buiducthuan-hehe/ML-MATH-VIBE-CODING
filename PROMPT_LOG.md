@@ -27,3 +27,7 @@ Người dùng gửi ML_MATH_REVIEW_231123.txt theo yêu cầu kiểm tra trư�
 - Ảnh GitHub xác nhận commit đầu tiên trên main sau V4. Người dùng báo đã chạy các lệnh tạo nhánh feat/final-completion; chưa tự đọc git log từ máy.
 - Prompt thực tế: “oke chạy lệnh mục 4 r h lmj tiếp”. AI bổ sung tài liệu từ mã V4, không thay thuật toán. Đặc tả V5 là đặc tả hồi cứu.
 - Không đủ dữ liệu để tính tổng số prompt toàn quá trình hoặc tỷ lệ đúng lần đầu; không tự đặt số. Các prompts.md là trích dẫn liên quan, không phải 12 prompt riêng đã hoàn thành.
+
+## V5.1 — mở rộng tài liệu
+
+Yêu cầu thực tế: “nó phải đúng yêu cầu của thầy mà nó cũng k đc sơ sài phải đầy đủ chi tiết còn dễ hiểu”. AI đọc tài liệu V5, đối chiếu mã V4 và kết quả JSON đã lưu, mở rộng lý thuyết, lời giải và diễn giải biểu đồ. Đây là prompt chung về tài liệu, không tính thành sáu prompt riêng. Không sửa thuật toán.

@@ -26,3 +26,11 @@ Kết quả trên dữ liệu nhỏ tổng hợp, không chứng minh mọi đ�
 Mean=35/7=5; tổng bình phương lệch=28, variance MLE=4, hiệu chỉnh=28/6. Mô phỏng 10000 mẫu n=30 để đánh giá độ phủ. Giải phương trình chuẩn cho w=[1,2], ŷ=1+2x; SSE=0. Đối chiếu lstsq và nghiệm tính tay.
 
 Báo cáo HTML: [minh chứng](../../outputs/evidence_report.html), [bổ sung V4](../../outputs/advanced_evidence.html). Kết quả Windows V4: 69 test PASS (log `outputs/pytest_v4.txt`, 2.25 giây); đây là kết quả toàn project, không phải 69 test riêng chương này. Các số đo thời gian có thể thay đổi khi chạy lại.
+
+
+## Phân tích hình ảnh và kết quả thực tế
+
+### Đọc MAP và độ phủ
+Trục ngang logarit là n=10,100,1000; prior Beta(2,2) cố định, tỷ lệ thành công .7. MAP lần lượt .66667,.69608,.69960 tiến về MLE .7. Với 10.000 mẫu lặp, độ phủ mean Z=95.07%, mean t=95.30%, variance=94.63%, Wald=93.14%. Wald có sai lệch đáng kể hơn và không được coi là chính xác ở mọi n. V4 bổ sung một phía; xem bảng trong advanced_evidence.html. Kết quả MLE normal đối chiếu tối ưu số lệch tối đa 2.64×10⁻⁶ (dung sai riêng 1e−4). Không nhầm sigma với sigma².
+
+Các giá trị trên lấy từ bộ `outputs/evidence/results.json` lưu trong bản tạo V3/V4; không phải cam kết rằng lần chạy trên máy khác giống hệt. Xem log và file trên máy đang báo cáo.

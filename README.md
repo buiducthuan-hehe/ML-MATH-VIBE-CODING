@@ -39,3 +39,7 @@ Start-Process .\outputs\evidence_report.html
 Start-Process .\outputs\advanced_evidence.html
 ```
 Windows V4 đã đạt 69 passed theo log người dùng; tài liệu V5 không thay mã. Chưa phải bản nộp hoàn chỉnh.
+
+## V5.1 — Tài liệu chi tiết
+
+Mỗi chương có giải thích công thức, luồng thực thi, ví dụ tính tay, Oracle, giới hạn, phân tích hình ảnh và vấn đáp. [Đối chiếu từng yêu cầu của thầy](docs/V5_1_REQUIREMENTS.md). V5.1 không thay đổi mã Python hoặc HTML; các mục chưa đáp ứng vẫn được đánh dấu.

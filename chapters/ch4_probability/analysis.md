@@ -26,3 +26,11 @@ Kết quả trên dữ liệu nhỏ tổng hợp, không chứng minh mọi đ�
 P(E)=0.4·0.1+0.6·0.2=0.16. Bayes cho 0.04/0.16=0.25 và 0.12/0.16=0.75. Hai lớp prior 0.5; likelihood z=1 sau smoothing là 1/4 và 3/4. Chuẩn hóa cho posterior (0.25,0.75), dự đoán lớp 1.
 
 Báo cáo HTML: [minh chứng](../../outputs/evidence_report.html), [bổ sung V4](../../outputs/advanced_evidence.html). Kết quả Windows V4: 69 test PASS (log `outputs/pytest_v4.txt`, 2.25 giây); đây là kết quả toàn project, không phải 69 test riêng chương này. Các số đo thời gian có thể thay đổi khi chạy lại.
+
+
+## Phân tích hình ảnh và kết quả thực tế
+
+### Đọc histogram và Monte Carlo
+Histogram gồm 10.000 trung bình mẫu của phân phối mũ λ=1, mỗi mẫu n=30. Đường chuẩn đối chiếu có mean 1, độ lệch chuẩn 1/√30. Đây là CLT cho trung bình mẫu, không nói dữ liệu mũ ban đầu trở thành chuẩn. Posterior mô phỏng khoảng (0.25377,0.74623), lệch tối đa 0.00377 so Bayes. Với mẫu mũ, tần suất X≥3 khoảng 0.04937, cận Markov 1/3; tần suất |X−1|≥2 cũng khoảng 0.04937, cận Chebyshev 1/4. Hai cận hợp lệ nhưng lỏng. V4 có thêm LLN và siêu bội; xem HTML nâng cao.
+
+Các giá trị trên lấy từ bộ `outputs/evidence/results.json` lưu trong bản tạo V3/V4; không phải cam kết rằng lần chạy trên máy khác giống hệt. Xem log và file trên máy đang báo cáo.

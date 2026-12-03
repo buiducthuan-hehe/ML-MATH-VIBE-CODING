@@ -36,3 +36,14 @@ Không phải đặc tả được lập trước mã ban đầu. Dữ liệu ph
 | `convex_examples()` | không đối số → 6 hàm, nhãn lý thuyết, kiểm tra mẫu | Hessian giải tích của từng hàm |
 
 Definition of Done: kiểm chứng độc lập, test biên, ghi log thật; xem `../../flow/checklist.md`.
+
+
+## Quy trình thực thi và cổng chất lượng
+
+1. Chuẩn bị đầu vào đúng shape và miền tham số trong bảng.
+2. Xác định Oracle độc lập trước khi chạy ca kiểm thử mới.
+3. Gọi hàm Python, lưu kết quả thực tế và so sánh.
+4. Nếu không khớp, phân biệt lỗi công thức, lỗi số học, lỗi giao diện và lỗi Oracle; không sửa đáp án chỉ để test pass.
+5. Đọc lại kết quả và giới hạn; liên kết tới log thật.
+
+Các bước chi tiết riêng từng nhóm hàm và ví dụ tính tay: [theory.md](theory.md).
