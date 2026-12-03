@@ -1,5 +1,5 @@
 """Local JSON API; browser sends editable inputs to actual Python functions."""
-import json, pathlib, sys, time
+import json, pathlib, sys, time, re, html
 from urllib.parse import urlsplit
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import numpy as np
@@ -70,16 +70,43 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(raw)
         except (ConnectionError, OSError):
             self.close_connection=True
+    def send_page(self, data, status=200):
+        raw=data.encode('utf-8') if isinstance(data,str) else data
+        try:
+            self.send_response(status);self.send_header('Content-Type','text/html; charset=utf-8');self.send_header('Content-Length',str(len(raw)));self.end_headers();self.wfile.write(raw)
+        except OSError:self.close_connection=True
     def do_GET(self):
-        if urlsplit(self.path).path=='/api/cases':return self.send_json(CASES)
-        if urlsplit(self.path).path in ('/','/index.html'):
-            self.send_response(200);self.send_header('Content-Type','text/html; charset=utf-8');self.end_headers();self.wfile.write((ROOT/'index.html').read_bytes());return
+        path=urlsplit(self.path).path
+        outputs=ROOT.parent/'outputs'
+        if path=='/api/cases':return self.send_json(CASES)
+        logs=sorted(outputs.glob('pytest*.txt'),key=lambda p:p.stat().st_mtime,reverse=True)
+        if path in ('/tests','/api/test-summary'):
+            raw=logs[0].read_bytes() if logs else b''
+            log=raw.decode('utf-16' if raw.startswith((b'\xff\xfe',b'\xfe\xff')) else 'utf-8-sig',errors='replace')
+            m=re.findall(r'\d+ passed',log)
+            if path=='/api/test-summary':return self.send_json({'summary':m[-1] if m else None})
+            return self.send_page('<meta charset="utf-8"><title>Kiểm thử</title><style>body{font:16px system-ui;background:#eef3f7;color:#17324b;padding:30px}pre{background:white;padding:20px;white-space:pre-wrap}</style><a href="/">← Trang chủ</a><h1>Kết quả kiểm thử đã lưu</h1><p>'+html.escape(logs[0].name if logs else 'Chưa có log')+'</p><pre>'+html.escape(log)+'</pre>')
+        routes={'/':ROOT/'studio.html','/index.html':ROOT/'studio.html','/demo':ROOT/'index.html','/pilot':ROOT/'pilot.html','/evidence':outputs/'evidence_report.html','/advanced':outputs/'advanced_evidence.html'}
+        if path in routes:
+            file=routes[path]
+            if not file.is_file():return self.send_page('<meta charset="utf-8"><a href="/">Trang chủ</a><p>Chưa có báo cáo. Chạy python -m experiments.report và python -m experiments.advanced_report.</p>',404)
+            if path in ('/evidence','/advanced'):
+                page=file.read_text(encoding='utf-8')
+                page=page.replace('<header>', '<header><a href="/" style="color:white;display:block;margin-bottom:12px">← Trang chủ ML Math Studio</a>',1)
+                return self.send_page(page)
+            return self.send_page(file.read_bytes())
         self.send_error(404)
     def do_POST(self):
         try:
             n=int(self.headers['Content-Length']);
             if n>100000:raise ValueError('Input too large')
-            payload=json.loads(self.rfile.read(n));self.send_json(run(payload['chapter'],payload['inputs']))
+            payload=json.loads(self.rfile.read(n))
+            if urlsplit(self.path).path=='/api/pilot':
+                A,B=(np.asarray(payload[k],float) for k in ('A','B'))
+                if any(v.ndim!=2 or not 1<=min(v.shape)<=max(v.shape)<=12 or not np.isfinite(v).all() for v in (A,B)):raise ValueError('Ma trận hữu hạn, kích thước 1–12')
+                C=a.multiply(A,B);oracle=A@B
+                return self.send_json({'actual':C,'oracle':oracle,'error_max':float(np.max(abs(C-oracle))),'pass':bool(np.allclose(C,oracle))})
+            self.send_json(run(payload['chapter'],payload['inputs']))
         except ConnectionError:
             self.close_connection=True
         except Exception as ex:
