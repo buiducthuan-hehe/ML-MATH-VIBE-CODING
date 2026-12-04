@@ -1002,13 +1002,27 @@ Accuracy trên hai mẫu không đủ để đánh giá khả năng tổng quát
 
 ### 6.1. Kết quả đã xác nhận
 
-| Phiên bản | Kết quả trên Windows theo log | Ý nghĩa |
-|---|---|---|
-| V2 | 53 passed | Mã nền và hai ví dụ Chương 5 |
-| V3 | 61 passed | Thêm Pilot, kiểm thử bài tự đặt và lỗi list input |
-| V4 | 69 passed, 2.25 s | Thêm 8 kiểm thử nâng cao, gồm CI một phía, MLE, quy tắc tích/chuỗi |
+| Phiên bản | Số test thành công | Nội dung |
+|---|---:|---|
+| V2 | 53/53 | Thuật toán nền và hai ví dụ Chương 5 |
+| V3 | 61/61 | Pilot, bài tập và minh chứng |
+| V4 | 69/69 | Thuật toán nâng cao |
+| Final | 75/75 | Kiểm thử bổ sung các trường hợp biên |
 
-V6 không thay đổi thuật toán chính; kết quả 69 test là log V4 đã xác nhận, không tự động coi là log V6. Kiểm thử V6 tại môi trường tạo gói trước đó đạt 68 passed, 1 skipped do thiếu CVXOPT. Chạy lại tại máy báo cáo để xác nhận bản mới nhất.
+Kết quả kiểm thử cuối cùng trên Windows:
+
+```text
+75 passed in 3.18s
+```
+
+- Số test thành công: 75.
+- Số test thất bại: 0.
+- Số test bị bỏ qua: 0.
+- Tỷ lệ vượt qua bộ kiểm thử hiện có: 100%.
+
+Minh chứng: [pytest_submission.txt](outputs/pytest_submission.txt).
+
+Kết quả trên xác nhận toàn bộ các ca kiểm thử hiện có đều thành công, nhưng không đồng nghĩa với việc thuật toán đã được chứng minh đúng cho mọi trường hợp đầu vào.
 
 ### 6.2. Tổ chức test và tiêu chí
 
