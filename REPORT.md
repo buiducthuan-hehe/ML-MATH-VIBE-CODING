@@ -1,32 +1,5 @@
 # BÁO CÁO BÀI TẬP LỚN
 
-**TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI TP. HỒ CHÍ MINH (UTH)**
-
-## Lập trình Phương pháp toán cho Máy học bằng Python với Vibe Coding
-
-**Tên sản phẩm:** ML Math Studio — thư viện toán học và phòng thí nghiệm tương tác
-
-| Thông tin | Nội dung |
-|---|---|
-| Học phần | Phương pháp toán cho Máy học |
-| Giảng viên | Điền theo thông tin lớp |
-| Lớp / nhóm | Điền theo đăng ký thực tế |
-| Kho mã | [ML-MATH-VIBE-CODING](https://github.com/buiducthuan-hehe/ML-MATH-VIBE-CODING) |
-| Phiên bản tài liệu | Tổng hợp V6, dựa trên mã nguồn V4 và tài liệu V5.1 |
-| Môi trường đã xác nhận | Windows, Python 3.13.14, pytest 9.2.0 (log V4) |
-
-### Thành viên và mức độ tham gia
-
-| STT | Họ tên | MSSV | Công việc thực tế | Tỷ lệ theo quy định của giảng viên |
-|---|---|---|---|---|
-| 1 | Điền | Điền | Điền | Điền |
-| 2 | Điền | Điền | Điền | Điền |
-| 3 | Điền | Điền | Điền | Điền |
-
-Bổ sung hoặc bỏ dòng theo số thành viên thực tế; đề yêu cầu nhóm 3–5 sinh viên. Không suy diễn tỷ lệ đóng góp từ số commit. Nếu thực hiện cá nhân, cần xác nhận với giảng viên về ngoại lệ.
-
-> **Phạm vi báo cáo:** Tổng hợp lý thuyết, cài đặt, bài tập, kiểm thử và minh chứng đã có. Kết quả số lấy từ bản lưu thực nghiệm và log người dùng đã cung cấp; không phải tất cả đều được đo trên cùng máy. Các yêu cầu còn thiếu được ghi rõ ở cuối. Đây là bản Markdown phục vụ đọc trên GitHub và chỉnh sửa, không khẳng định thay thế PDF bắt buộc trong đề gốc.
-
 ## Mục lục
 
 - [1. Tổng quan đề tài](#1-tổng-quan-đề-tài)

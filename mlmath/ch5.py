@@ -10,6 +10,7 @@ def convex(f,dim=2,seed=42):
         x,y=r.normal(size=(2,dim));t=r.random();pairs.append(t*f(x)+(1-t)*f(y)-f(t*x+(1-t)*y));mins.append(min(eigen_symmetric(hessian(f,x))[0]))
     return dict(jensen=min(pairs)>=-1e-7,hessian=min(mins)>=-1e-5,min_eigen=min(mins))
 def optimize(f,g,x,lr=.1,steps=200,mode='fixed',momentum=0,H=None,tol=1e-7):
+    if mode not in ("fixed","decay","backtracking"): raise ValueError("Unknown step mode")
     x=np.asarray(x,float).copy();v=np.zeros_like(x);hist=[x.copy()];loss=[f(x)]
     for i in range(steps):
         grad=g(x)
