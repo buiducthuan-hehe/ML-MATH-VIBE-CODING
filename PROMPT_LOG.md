@@ -20,3 +20,14 @@ Prompt thực tế: “à quên nói 2 bài ví dụ này của chương 5 cũng
 
 ## V4 – rà soát bản xuất mã nguồn
 Người dùng gửi ML_MATH_REVIEW_231123.txt theo yêu cầu kiểm tra trước đó; đây là dữ liệu đầu vào, không phải sáu prompt riêng. Rà soát thấy hàm trị riêng chỉ hỗ trợ đối xứng, kiểm chứng quy tắc chuỗi cũ không thể hiện tích Jacobian. Bổ sung advanced.py và tám test. Kết quả môi trường tạo bản vá: 68 passed, 1 skipped; HTML minh chứng bổ sung sinh thành công. Không giả lập lỗi AI hay prompt chưa từng dùng.
+
+
+## V5 – tài liệu và Git
+- Windows V4: log người dùng xác nhận 69 passed (2.33s và 2.25s); tạo outputs/advanced_evidence.html thành công.
+- Ảnh GitHub xác nhận commit đầu tiên trên main sau V4. Người dùng báo đã chạy các lệnh tạo nhánh feat/final-completion; chưa tự đọc git log từ máy.
+- Prompt thực tế: “oke chạy lệnh mục 4 r h lmj tiếp”. AI bổ sung tài liệu từ mã V4, không thay thuật toán. Đặc tả V5 là đặc tả hồi cứu.
+- Không đủ dữ liệu để tính tổng số prompt toàn quá trình hoặc tỷ lệ đúng lần đầu; không tự đặt số. Các prompts.md là trích dẫn liên quan, không phải 12 prompt riêng đã hoàn thành.
+
+## V5.1 — mở rộng tài liệu
+
+Yêu cầu thực tế: “nó phải đúng yêu cầu của thầy mà nó cũng k đc sơ sài phải đầy đủ chi tiết còn dễ hiểu”. AI đọc tài liệu V5, đối chiếu mã V4 và kết quả JSON đã lưu, mở rộng lý thuyết, lời giải và diễn giải biểu đồ. Đây là prompt chung về tài liệu, không tính thành sáu prompt riêng. Không sửa thuật toán.

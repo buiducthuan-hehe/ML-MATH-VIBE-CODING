@@ -4,6 +4,7 @@ from .ch1 import rref,rank,inverse,det_elim
 def basis(a):
     a=np.asarray(a,float); _,p=rref(a); return a[:,p]
 def norms(x,p=2):
+    if not np.isfinite(p) or p<1: raise ValueError("p must be finite and >= 1; use maximum for infinity")
     x=np.asarray(x); return dict(euclid=float(np.sqrt(np.sum(abs(x)**2))),maximum=float(np.max(abs(x))),lp=float(np.sum(abs(x)**p)**(1/p)),frobenius=float(np.sqrt(np.sum(abs(x)**2))))
 def change_basis(B,S,u):
     P=inverse(B)@np.asarray(S); return P,P@np.asarray(u)

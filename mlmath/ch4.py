@@ -37,7 +37,11 @@ def sample(name,size,seed=42,**p):
     if name=='exponential':return -np.log1p(-u)/p.get('lam',1)
     if name=='normal':return r.normal(p.get('mu',0),p.get('sigma',1),size)
     if name=='binomial':return r.binomial(p.get('n',10),p.get('p',.5),size)
-    return r.poisson(p.get('lam',1),size)
+    if name=='hypergeometric':
+        N,K,m=p.get('N',20),p.get('K',7),p.get('m',5)
+        return r.hypergeometric(K,N-K,m,size)
+    if name=='poisson': return r.poisson(p.get('lam',1),size)
+    raise ValueError('Unknown distribution')
 def discrete(x,p):
     x,p=np.asarray(x),np.asarray(p);i=np.argsort(x);x,p=x[i],p[i];m=x@p
     return dict(mean=m,var=((x-m)**2)@p,mode=x[np.argmax(p)],median=x[np.searchsorted(np.cumsum(p),.5)])

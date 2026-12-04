@@ -3,7 +3,10 @@ from scipy.stats import norm,t,chi2
 from .ch1 import inverse
 
 def stats(x,counts=None):
-    x=np.asarray(x,float);w=np.ones(len(x)) if counts is None else np.asarray(counts,float);n=w.sum();m=x@w/n;s=((x-m)**2)@w
+    x=np.asarray(x,float);w=np.ones(len(x)) if counts is None else np.asarray(counts,float);n=w.sum()
+    if x.ndim!=1 or w.shape!=x.shape or not np.all(np.isfinite(x)) or not np.all(np.isfinite(w)) or np.any(w<0) or n<=1:
+        raise ValueError("Statistics including unbiased variance require finite data and total count > 1")
+    m=x@w/n;s=((x-m)**2)@w
     return dict(n=n,mean=m,var=s/n,var_unbiased=s/(n-1),std=np.sqrt(s/(n-1)))
 def covariance(X,ddof=1):
     X=np.asarray(X,float);Z=X-X.mean(0);return Z.T@Z/(len(X)-ddof)

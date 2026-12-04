@@ -1,6 +1,7 @@
 import numpy as np
 
 def gradient(f,x,h=1e-5,central=True):
+    if not np.isfinite(h) or h<=0: raise ValueError("Step h must be positive and finite")
     x=np.asarray(x,float); g=np.zeros_like(x)
     for i in np.ndindex(x.shape):
         e=np.zeros_like(x);e[i]=h;g[i]=(f(x+e)-f(x-e if central else x))/(2*h if central else h)

@@ -1,7 +1,9 @@
 import numpy as np
 
 def matrix(a):
-    a=np.asarray(a); assert a.ndim==2, 'Expected matrix'; return a
+    a=np.asarray(a)
+    if a.ndim!=2: raise ValueError("Expected matrix")
+    return a
 
 def transpose(a, conjugate=False):
     a=matrix(a); return np.array([[a[i,j].conjugate() if conjugate else a[i,j] for i in range(a.shape[0])] for j in range(a.shape[1])])
